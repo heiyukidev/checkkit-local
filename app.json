@@ -1,0 +1,106 @@
+{
+  "expo": {
+    "name": "Checkkit",
+    "slug": "checkkit",
+    "version": "1.1.1",
+    "scheme": "checkkit-local",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.example.checkkit",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Dictate a task title with on-device speech recognition. Checkkit does not send audio to a server."
+      }
+    },
+    "android": {
+      "package": "com.example.checkkit",
+      "allowBackup": false,
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "${applicationId}",
+              "host": "widget"
+            }
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "./plugins/withWidgetRelaunch",
+      "expo-sqlite",
+      "expo-notifications",
+      "expo-sharing",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Use the microphone to dictate a task title on this device.",
+          "recordAudioAndroid": true,
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "QuickAdd",
+              "displayName": "Add task",
+              "description": "Capture a task in your Inbox.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall"
+                ],
+                "initialLayout": "src/widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 1,
+                "minWidth": 110,
+                "minHeight": 52,
+                "resizeMode": "horizontal",
+                "initialLayout": "src/widgets.android.tsx"
+              }
+            },
+            {
+              "name": "TodayTasks",
+              "displayName": "Today",
+              "description": "Open the Today list in Checkkit.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall"
+                ],
+                "initialLayout": "src/widgets.ios.tsx"
+              },
+              "android": {
+                "targetCellWidth": 2,
+                "targetCellHeight": 1,
+                "minWidth": 110,
+                "minHeight": 52,
+                "resizeMode": "horizontal",
+                "initialLayout": "src/widgets.android.tsx"
+              }
+            }
+          ]
+        }
+      ]
+    ],
+    "updates": {
+      "enabled": false
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}
